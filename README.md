@@ -1,6 +1,6 @@
-# Pit Wall
+# PitLink
 
-Pit Wall is a standalone Windows dashboard for iRacing. Keep standings,
+PitLink is a standalone Windows dashboard for iRacing. Keep standings,
 relative gaps, fuel estimates, lap timing, track conditions, and car telemetry
 in view while you race.
 
@@ -8,7 +8,7 @@ in view while you race.
 
 Get the latest Windows installer from the
 [latest release](https://github.com/douglasouza/iracing-pitlink/releases/latest).
-Open the release and download `PitWall-Setup-<version>.exe`.
+Open the release and download `PitLink-Setup-<version>.exe`.
 
 ## Requirements
 
@@ -16,9 +16,9 @@ Open the release and download `PitWall-Setup-<version>.exe`.
 - Microsoft Edge WebView2 Runtime
 - iRacing running for live telemetry
 
-Pit Wall does not require SimHub. If the WebView2 Runtime is missing, install
+PitLink does not require SimHub. If the WebView2 Runtime is missing, install
 the [Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
-and launch Pit Wall again.
+and launch PitLink again.
 
 ## Releases
 
