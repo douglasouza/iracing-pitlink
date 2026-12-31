@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PitLink — iRacing Pit-Wall & Telemetry Dashboard</title>
-  <meta name="description" content="Standalone iRacing pit-wall dashboard reading telemetry directly from iRacing shared memory. No SimHub required." />
+  <meta name="description"
+    content="Standalone iRacing pit-wall dashboard reading telemetry directly from iRacing shared memory. No SimHub required." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       /* Derived from the PitLink logo palette */
@@ -18,7 +22,8 @@
       --border-strong: rgba(22, 198, 93, 0.5);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #16c65d;       /* logo circuit green */
+      --accent: #16c65d;
+      /* logo circuit green */
       --accent-dark: #0e9f49;
       --accent-glow: rgba(22, 198, 93, 0.28);
       --sector-pb: #16c65d;
@@ -29,8 +34,16 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background:
         radial-gradient(900px 520px at 82% -10%, rgba(22, 198, 93, 0.14), transparent 60%),
@@ -56,7 +69,10 @@
       z-index: -1;
     }
 
-    .container { width: min(1160px, 92%); margin: 0 auto; }
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
 
     /* Nav */
     header {
@@ -67,6 +83,7 @@
       background: rgba(11, 14, 20, 0.84);
       border-bottom: 1px solid var(--border);
     }
+
     .nav {
       display: flex;
       align-items: center;
@@ -74,6 +91,7 @@
       height: 68px;
       gap: 16px;
     }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -85,6 +103,7 @@
       letter-spacing: 0.08em;
       font-size: 1.05rem;
     }
+
     /* Placeholder brandmark */
     .brand-mark {
       display: inline-grid;
@@ -100,7 +119,13 @@
       letter-spacing: -0.04em;
       box-shadow: 0 0 20px var(--accent-glow);
     }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .lang-switch {
       display: inline-flex;
       background: var(--bg-panel);
@@ -108,6 +133,7 @@
       border-radius: 8px;
       padding: 2px;
     }
+
     .lang-btn {
       background: transparent;
       border: none;
@@ -120,10 +146,12 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .lang-btn.active {
       background: var(--accent);
       color: #05140b;
     }
+
     .nav-link {
       color: var(--muted);
       text-decoration: none;
@@ -132,7 +160,10 @@
       padding: 6px 10px;
       transition: color 0.15s;
     }
-    .nav-link:hover { color: var(--text); }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
 
     /* Hero */
     .hero {
@@ -142,6 +173,7 @@
       gap: 44px;
       align-items: center;
     }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -157,6 +189,7 @@
       border-radius: 999px;
       margin-bottom: 20px;
     }
+
     .pulse {
       width: 7px;
       height: 7px;
@@ -165,10 +198,21 @@
       box-shadow: 0 0 10px var(--accent);
       animation: pulse 1.8s infinite;
     }
+
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
     }
+
     h1 {
       font-family: var(--font-display);
       font-size: clamp(2.4rem, 4.6vw, 3.85rem);
@@ -176,18 +220,27 @@
       letter-spacing: -0.01em;
       margin-bottom: 18px;
     }
+
     .gradient-text {
       background: linear-gradient(95deg, #ffffff 30%, var(--accent) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .hero-sub {
       color: var(--muted);
       font-size: 1.06rem;
       max-width: 54ch;
       margin-bottom: 28px;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -201,18 +254,29 @@
       font-size: 0.96rem;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s;
     }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #05140b;
       box-shadow: 0 8px 28px var(--accent-glow);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(22, 198, 93, 0.42); }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(22, 198, 93, 0.42);
+    }
+
     .btn-ghost {
       background: var(--bg-panel);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-ghost:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
     .meta-note {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -225,16 +289,21 @@
       border: 1px solid rgba(22, 198, 93, 0.3);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.03) inset;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
       position: relative;
       overflow: hidden;
     }
+
     .pitwall-card::after {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0; height: 2px;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
       background: linear-gradient(90deg, transparent, var(--accent), transparent);
     }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -245,6 +314,7 @@
       color: var(--muted);
       margin-bottom: 14px;
     }
+
     .live-badge {
       display: inline-flex;
       align-items: center;
@@ -252,6 +322,7 @@
       color: var(--accent);
       font-weight: 700;
     }
+
     table.relatives {
       width: 100%;
       border-collapse: collapse;
@@ -260,6 +331,7 @@
       font-variant-numeric: tabular-nums;
       margin-bottom: 16px;
     }
+
     table.relatives th {
       text-align: left;
       color: #64748b;
@@ -267,11 +339,31 @@
       padding: 6px 8px;
       border-bottom: 1px solid var(--border);
     }
-    table.relatives td { padding: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-    tr.row-you { background: rgba(22, 198, 93, 0.14); color: #fff; font-weight: 700; }
-    .gap-neg { color: #f87171; }
-    .gap-pos { color: var(--accent); }
-    .sectors { display: inline-flex; gap: 4px; }
+
+    table.relatives td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    tr.row-you {
+      background: rgba(22, 198, 93, 0.14);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .gap-neg {
+      color: #f87171;
+    }
+
+    .gap-pos {
+      color: var(--accent);
+    }
+
+    .sectors {
+      display: inline-flex;
+      gap: 4px;
+    }
+
     .sec {
       display: inline-block;
       width: 18px;
@@ -279,9 +371,18 @@
       border-radius: 3px;
       background: #334155;
     }
-    .sec.pb { background: var(--sector-pb); }
-    .sec.ob { background: var(--sector-ob); }
-    .sec.other { background: var(--sector-other); }
+
+    .sec.pb {
+      background: var(--sector-pb);
+    }
+
+    .sec.ob {
+      background: var(--sector-ob);
+    }
+
+    .sec.other {
+      background: var(--sector-other);
+    }
 
     .metrics-strip {
       display: grid;
@@ -289,15 +390,32 @@
       gap: 10px;
       margin-bottom: 14px;
     }
+
     .metric {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
     }
-    .metric-label { font-family: var(--font-mono); font-size: 0.65rem; color: #64748b; letter-spacing: 0.08em; }
-    .metric-val { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 700; margin-top: 2px; }
-    .metric-sub { font-size: 0.72rem; color: var(--muted); }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #64748b;
+      letter-spacing: 0.08em;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .metric-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
 
     .track-mini {
       background: rgba(0, 0, 0, 0.3);
@@ -311,7 +429,10 @@
     }
 
     /* Sections */
-    section { padding: 64px 0; }
+    section {
+      padding: 64px 0;
+    }
+
     .section-kicker {
       font-family: var(--font-mono);
       font-size: 0.74rem;
@@ -320,17 +441,20 @@
       color: var(--accent);
       margin-bottom: 8px;
     }
+
     h2 {
       font-family: var(--font-display);
       font-size: clamp(1.75rem, 3vw, 2.45rem);
       margin-bottom: 14px;
     }
+
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
       margin-top: 28px;
     }
+
     .feature-card {
       background: var(--bg-elev);
       border: 1px solid var(--border);
@@ -338,7 +462,12 @@
       padding: 24px;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .feature-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+
+    .feature-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
     .feature-num {
       font-family: var(--font-mono);
       font-size: 0.8rem;
@@ -346,12 +475,17 @@
       margin-bottom: 12px;
       display: block;
     }
+
     .feature-card h3 {
       font-family: var(--font-display);
       font-size: 1.22rem;
       margin-bottom: 8px;
     }
-    .feature-card p { color: var(--muted); font-size: 0.94rem; }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
 
     /* Requirements / Bottom CTA */
     .split-panel {
@@ -363,12 +497,14 @@
       border-radius: 16px;
       padding: 36px;
     }
+
     .req-list {
       list-style: none;
       margin-top: 14px;
       display: grid;
       gap: 10px;
     }
+
     .req-list li {
       display: flex;
       align-items: flex-start;
@@ -376,6 +512,7 @@
       font-size: 0.94rem;
       color: var(--text);
     }
+
     .req-dot {
       width: 8px;
       height: 8px;
@@ -384,14 +521,23 @@
       flex-shrink: 0;
       margin-top: 7px;
     }
+
     .req-note {
       margin-top: 16px;
       font-size: 0.88rem;
       color: var(--muted);
       line-height: 1.6;
     }
-    .req-note a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(22, 198, 93, 0.35); }
-    .req-note a:hover { border-bottom-color: var(--accent); }
+
+    .req-note a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(22, 198, 93, 0.35);
+    }
+
+    .req-note a:hover {
+      border-bottom-color: var(--accent);
+    }
 
     footer {
       border-top: 1px solid var(--border);
@@ -407,11 +553,20 @@
     }
 
     @media (max-width: 900px) {
-      .hero, .features-grid, .split-panel { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0 40px; }
+
+      .hero,
+      .features-grid,
+      .split-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="container nav">
@@ -424,7 +579,8 @@
           <button class="lang-btn active" data-lang="en" type="button">EN</button>
           <button class="lang-btn" data-lang="pt-BR" type="button">PT-BR</button>
         </div>
-        <a class="nav-link" href="https://github.com/douglasouza/iracing-pitlink/releases" target="_blank" rel="noopener" data-i18n="nav.releases">Releases ↗</a>
+        <a class="nav-link" href="https://github.com/douglasouza/iracing-pitlink/releases" target="_blank"
+          rel="noopener" data-i18n="nav.releases">Releases ↗</a>
       </div>
     </div>
   </header>
@@ -432,14 +588,22 @@
   <main id="top" class="container">
     <section class="hero">
       <div>
-        <div class="eyebrow"><span class="pulse"></span> <span data-i18n="hero.eyebrow">PitLink v0.1.0 · Standalone iRacing Dashboard</span></div>
+        <div class="eyebrow"><span class="pulse"></span> <span data-i18n="hero.eyebrow">PitLink v0.1.0 · Standalone
+            iRacing Dashboard</span></div>
         <h1><span class="gradient-text" data-i18n="hero.title">Keep your eyes on the race.</span></h1>
-        <p class="hero-sub" data-i18n="hero.subtitle">PitLink reads telemetry directly from iRacing shared memory—bringing class-aware relatives, track map weather, automatic pit calibration, fuel strategy, and pedal graphs into one standalone Windows app. No SimHub required.</p>
+        <p class="hero-sub" data-i18n="hero.subtitle">PitLink reads telemetry directly from iRacing shared
+          memory—bringing class-aware relatives, track map weather, automatic pit calibration, fuel strategy, and pedal
+          graphs into one standalone Windows app. No SimHub required.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/douglasouza/iracing-pitlink/releases/download/v0.1.0/PitLink-Setup-0.1.0.exe" download data-i18n="hero.ctaPrimary">Download for Windows →</a>
+          <!-- Hero button -->
+          <a class="btn btn-primary"
+            href="https://github.com/douglasouza/iracing-pitlink/releases/download/v0.1.0/PitLink-Setup-0.1.0.exe"
+            download data-goatcounter-click="download-windows" data-goatcounter-title="PitLink Hero Download"
+            data-i18n="hero.ctaPrimary">Download for Windows →</a>
           <a class="btn btn-ghost" href="#features" data-i18n="hero.ctaSecondary">Explore features</a>
         </div>
-        <p class="meta-note" data-i18n="hero.meta">v0.1.0 · Free · Windows 10/11 (64-bit) · 16:9 &amp; 21:9 layouts · No SimHub</p>
+        <p class="meta-note" data-i18n="hero.meta">v0.1.0 · Free · Windows 10/11 (64-bit) · 16:9 &amp; 21:9 layouts · No
+          SimHub</p>
       </div>
 
       <aside class="pitwall-card" aria-label="PitLink live dashboard preview">
@@ -474,7 +638,8 @@
               <td>03</td>
               <td>M. Costa (GTP)</td>
               <td class="gap-neg">-0.762</td>
-              <td><span class="sectors"><i class="sec other"></i><i class="sec other"></i><i class="sec"></i></span></td>
+              <td><span class="sectors"><i class="sec other"></i><i class="sec other"></i><i class="sec"></i></span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -499,12 +664,15 @@
 
         <div class="track-mini">
           <svg viewBox="0 0 180 48" width="146" height="40" aria-hidden="true">
-            <path d="M12,34 L48,34 C66,34 62,12 84,12 L134,12 C158,12 168,26 150,36 L34,36" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4" stroke-linecap="round" />
-            <path d="M12,34 L48,34 C66,34 62,12 84,12" fill="none" stroke="#16c65d" stroke-width="4" stroke-linecap="round" />
+            <path d="M12,34 L48,34 C66,34 62,12 84,12 L134,12 C158,12 168,26 150,36 L34,36" fill="none"
+              stroke="rgba(255,255,255,0.2)" stroke-width="4" stroke-linecap="round" />
+            <path d="M12,34 L48,34 C66,34 62,12 84,12" fill="none" stroke="#16c65d" stroke-width="4"
+              stroke-linecap="round" />
             <circle cx="84" cy="12" r="5" fill="#16c65d" />
             <circle cx="136" cy="12" r="4" fill="#f8fafc" />
           </svg>
-          <div style="text-align:right; font-family:var(--font-mono); font-size:0.71rem; color:var(--muted);" data-i18n="preview.caption">
+          <div style="text-align:right; font-family:var(--font-mono); font-size:0.71rem; color:var(--muted);"
+            data-i18n="preview.caption">
             Wind · Rain · Track wetness · Rejoin
           </div>
         </div>
@@ -518,32 +686,38 @@
         <article class="feature-card">
           <span class="feature-num">01</span>
           <h3 data-i18n="features.f1.title">Standings &amp; class traffic</h3>
-          <p data-i18n="features.f1.desc">Session header, standings, class-aware relative gaps, traffic context, and live lap and sector timing.</p>
+          <p data-i18n="features.f1.desc">Session header, standings, class-aware relative gaps, traffic context, and
+            live lap and sector timing.</p>
         </article>
         <article class="feature-card">
           <span class="feature-num">02</span>
           <h3 data-i18n="features.f2.title">Track map &amp; weather</h3>
-          <p data-i18n="features.f2.desc">Live track map displaying wind, precipitation, track wetness, and a pit-rejoin estimate as you plan your stop.</p>
+          <p data-i18n="features.f2.desc">Live track map displaying wind, precipitation, track wetness, and a pit-rejoin
+            estimate as you plan your stop.</p>
         </article>
         <article class="feature-card">
           <span class="feature-num">03</span>
           <h3 data-i18n="features.f3.title">Auto pit calibration</h3>
-          <p data-i18n="features.f3.desc">Calibrates automatically from completed player pit visits to measure pit timing, fuel service, and tire service.</p>
+          <p data-i18n="features.f3.desc">Calibrates automatically from completed player pit visits to measure pit
+            timing, fuel service, and tire service.</p>
         </article>
         <article class="feature-card">
           <span class="feature-num">04</span>
           <h3 data-i18n="features.f4.title">Fuel strategy estimates</h3>
-          <p data-i18n="features.f4.desc">Calculates laps remaining and fuel to add for your next stop—including full support for timed races.</p>
+          <p data-i18n="features.f4.desc">Calculates laps remaining and fuel to add for your next stop—including full
+            support for timed races.</p>
         </article>
         <article class="feature-card">
           <span class="feature-num">05</span>
           <h3 data-i18n="features.f5.title">Car telemetry &amp; pedals</h3>
-          <p data-i18n="features.f5.desc">Monitor live car telemetry alongside a clear pedal graph fed directly from iRacing shared memory.</p>
+          <p data-i18n="features.f5.desc">Monitor live car telemetry alongside a clear pedal graph fed directly from
+            iRacing shared memory.</p>
         </article>
         <article class="feature-card">
           <span class="feature-num">06</span>
           <h3 data-i18n="features.f6.title">16:9 &amp; 21:9 layouts</h3>
-          <p data-i18n="features.f6.desc">Resizable, draggable dashboard panels designed to fit standard widescreen and ultrawide monitors.</p>
+          <p data-i18n="features.f6.desc">Resizable, draggable dashboard panels designed to fit standard widescreen and
+            ultrawide monitors.</p>
         </article>
       </div>
     </section>
@@ -553,17 +727,30 @@
         <div>
           <div class="section-kicker" data-i18n="cta.kicker">Windows desktop app</div>
           <h2 data-i18n="cta.title">Ready for your next race.</h2>
-          <p style="color:var(--muted); margin-bottom:22px; max-width:46ch;" data-i18n="cta.desc">Download PitLink v0.1.0 and install it on your Windows PC. Live telemetry starts automatically whenever iRacing is running.</p>
-          <a class="btn btn-primary" href="https://github.com/douglasouza/iracing-pitlink/releases/download/v0.1.0/PitLink-Setup-0.1.0.exe" download data-i18n="cta.btn">Download v0.1.0 installer →</a>
+          <p style="color:var(--muted); margin-bottom:22px; max-width:46ch;" data-i18n="cta.desc">Download PitLink
+            v0.1.0 and install it on your Windows PC. Live telemetry starts automatically whenever iRacing is running.
+          </p>
+          <!-- Bottom CTA button -->
+          <a class="btn btn-primary"
+            href="https://github.com/douglasouza/iracing-pitlink/releases/download/v0.1.0/PitLink-Setup-0.1.0.exe"
+            download data-goatcounter-click="download-windows-bottom"
+            data-goatcounter-title="PitLink v0.1.0 Bottom Download" data-i18n="cta.btn">Download v0.1.0 installer →</a>
         </div>
         <div>
-          <h3 style="font-family:var(--font-display); font-size:1.25rem;" data-i18n="req.title">Windows desktop requirement</h3>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem;" data-i18n="req.title">Windows desktop
+            requirement</h3>
           <ul class="req-list">
-            <li><span class="req-dot"></span><span data-i18n="req.r1">Windows 10 or 11 (64-bit) — no SimHub required</span></li>
-            <li><span class="req-dot"></span><span data-i18n="req.r2">Microsoft Edge WebView2 Runtime (auto-installed if missing)</span></li>
+            <li><span class="req-dot"></span><span data-i18n="req.r1">Windows 10 or 11 (64-bit) — no SimHub
+                required</span></li>
+            <li><span class="req-dot"></span><span data-i18n="req.r2">Microsoft Edge WebView2 Runtime (auto-installed if
+                missing)</span></li>
             <li><span class="req-dot"></span><span data-i18n="req.r3">iRacing running for live telemetry</span></li>
           </ul>
-          <p class="req-note" data-i18n-html="req.note">To check manually, open <strong>Settings → Apps → Installed apps</strong> and search for <strong>Microsoft Edge WebView2 Runtime</strong> (having Edge installed does not necessarily mean the Runtime is). For offline installation, download the <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download" target="_blank" rel="noopener">Evergreen Standalone Installer (x64)</a> first, then run the PitLink installer.</p>
+          <p class="req-note" data-i18n-html="req.note">To check manually, open <strong>Settings → Apps → Installed
+              apps</strong> and search for <strong>Microsoft Edge WebView2 Runtime</strong> (having Edge installed does
+            not necessarily mean the Runtime is). For offline installation, download the <a
+              href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download" target="_blank"
+              rel="noopener">Evergreen Standalone Installer (x64)</a> first, then run the PitLink installer.</p>
         </div>
       </div>
     </section>
@@ -575,7 +762,8 @@
       <span style="font-family:var(--font-display); font-weight:700; letter-spacing:0.06em;">PITLINK</span>
       <span style="margin-left:8px;" data-i18n="footer.made">Made for the iRacing community.</span>
     </div>
-    <a class="nav-link" href="https://github.com/douglasouza/iracing-pitlink/releases/tag/v0.1.0" target="_blank" rel="noopener" data-i18n="footer.notes">v0.1.0 Release notes</a>
+    <a class="nav-link" href="https://github.com/douglasouza/iracing-pitlink/releases/tag/v0.1.0" target="_blank"
+      rel="noopener" data-i18n="footer.notes">v0.1.0 Release notes</a>
   </footer>
 
   <script>
@@ -699,5 +887,7 @@
     const browserPt = navigator.language && navigator.language.toLowerCase().startsWith("pt");
     applyLang(saved || (browserPt ? "pt-BR" : "en"));
   </script>
+  <script data-goatcounter="https://iracing-pitlink.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
+
 </html>
