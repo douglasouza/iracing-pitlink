@@ -13,12 +13,14 @@ Open the release and download `PitLink-Setup-<version>.exe`.
 ## Requirements
 
 - Windows 10 or 11, 64-bit
-- Microsoft Edge WebView2 Runtime
+- Internet access during installation if the WebView2 Runtime is missing
 - iRacing running for live telemetry
 
-PitLink does not require SimHub. If the WebView2 Runtime is missing, install
-the [Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
-and launch PitLink again.
+PitLink does not require SimHub. The installer checks for the Microsoft Edge
+WebView2 Runtime and installs the Evergreen Runtime if needed. For offline
+installation, install the [Evergreen Standalone
+Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) before
+running the PitLink installer.
 
 ## Releases
 
