@@ -1,8 +1,9 @@
-name: Update index download link
+name: Update index release information
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,21 +18,37 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - name: Update latest installer URL
+      - name: Update latest installer and release information
         env:
           GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import os
           import json
           import re
           from pathlib import Path
+          from urllib.request import Request, urlopen
           from urllib.parse import quote
 
           event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          release = event.get("release")
+          if release is None:
+              request = Request(
+                  f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/releases/latest",
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              with urlopen(request) as response:
+                  release = json.loads(response.read())
+
           installers = [
               asset["name"]
-              for asset in event["release"]["assets"]
+              for asset in release["assets"]
               if asset["name"].startswith("PitLink-Setup-")
               and asset["name"].lower().endswith(".exe")
           ]
@@ -40,20 +57,59 @@ jobs:
                   f"Expected exactly one PitLink-Setup-*.exe release asset, found {len(installers)}"
               )
 
+          installer = installers[0]
+          version_match = re.fullmatch(r"PitLink-Setup-(.+)\.exe", installer)
+          if not version_match:
+              raise SystemExit(f"Could not determine the release version from {installer}")
+
+          version = version_match.group(1)
+          tag_name = release.get("tag_name", "")
+          release_url = release.get("html_url") or (
+              "https://github.com/douglasouza/iracing-pitlink/releases/latest"
+              if not tag_name
+              else "https://github.com/douglasouza/iracing-pitlink/releases/tag/"
+              + quote(tag_name, safe="-._~")
+          )
           latest_url = (
               "https://github.com/douglasouza/iracing-pitlink/releases/latest/download/"
-              + quote(installers[0], safe="-._~")
+              + quote(installer, safe="-._~")
           )
+
           index_path = Path("index.html")
           content = index_path.read_bytes().decode("utf-8")
-          updated, replacements = re.subn(
+
+          updated, download_replacements = re.subn(
               r'https://github\.com/douglasouza/iracing-pitlink/releases/'
-              r'(?:download/[^"]+|latest/download/[^"]+)',
+              r'(?:latest/)?download/PitLink-Setup-[^"\'\s<>]+\.exe',
               latest_url,
               content,
           )
-          if replacements == 0:
+          if download_replacements == 0:
               raise SystemExit("No PitLink release download links found in index.html")
+
+          updated, tag_replacements = re.subn(
+              r'https://github\.com/douglasouza/iracing-pitlink/releases/tag/'
+              r'[^"\'\s<>]+',
+              release_url,
+              updated,
+          )
+          updated, general_release_replacements = re.subn(
+              r'https://github\.com/douglasouza/iracing-pitlink/releases(?:/latest)?(?=["\'])',
+              release_url,
+              updated,
+          )
+
+          version_pattern = re.compile(r"(?<![A-Za-z0-9])v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?")
+
+          def replace_version(match):
+              return ("v" if match.group(0).startswith("v") else "") + version
+
+          updated, version_replacements = version_pattern.subn(replace_version, updated)
+          if tag_replacements == 0 and general_release_replacements == 0:
+              raise SystemExit("No PitLink release page links found in index.html")
+          if version_replacements == 0:
+              raise SystemExit("No PitLink version references found in index.html")
+
           index_path.write_bytes(updated.encode("utf-8"))
           PY
 
@@ -66,5 +122,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git commit -m "Update index download link"
+          git commit -m "Update index release information"
           git push
