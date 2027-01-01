@@ -1,0 +1,70 @@
+name: Update index download link
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update latest installer URL
+        env:
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import re
+          from pathlib import Path
+          from urllib.parse import quote
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          installers = [
+              asset["name"]
+              for asset in event["release"]["assets"]
+              if asset["name"].startswith("PitLink-Setup-")
+              and asset["name"].lower().endswith(".exe")
+          ]
+          if len(installers) != 1:
+              raise SystemExit(
+                  f"Expected exactly one PitLink-Setup-*.exe release asset, found {len(installers)}"
+              )
+
+          latest_url = (
+              "https://github.com/douglasouza/iracing-pitlink/releases/latest/download/"
+              + quote(installers[0], safe="-._~")
+          )
+          index_path = Path("index.html")
+          content = index_path.read_bytes().decode("utf-8")
+          updated, replacements = re.subn(
+              r'https://github\.com/douglasouza/iracing-pitlink/releases/'
+              r'(?:download/[^"]+|latest/download/[^"]+)',
+              latest_url,
+              content,
+          )
+          if replacements == 0:
+              raise SystemExit("No PitLink release download links found in index.html")
+          index_path.write_bytes(updated.encode("utf-8"))
+          PY
+
+      - name: Commit and push index update
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "index.html already points to this installer"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Update index download link"
+          git push
